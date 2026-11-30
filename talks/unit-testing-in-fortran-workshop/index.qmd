@@ -1,7 +1,7 @@
 ---
 author: Connor Aird
 institute: University College London
-date: 2026-11-11
+date: 2026-12-01
 format: revealjs
 path: unit-testing-in-fortran-workshop/index.qmd
 subtitle: "Instructor companion slides"
@@ -20,12 +20,11 @@ incremental: false
 
 1. Setup our environment to run the exercises.
 2. What is a unit test?
-3. A unit test in standard Fortran.
-4. What is pFUnit?
-5. Writing our first pFUnit test.
-6. How to build pFUnit tests with CMake.
-7. Parameterising pFUnit tests.
-8. Testing MPI parallelised Fortran
+3. What is pFUnit?
+4. Writing our first pFUnit test.
+5. How to build pFUnit tests with CMake.
+6. Parameterising pFUnit tests.
+7. Testing MPI parallelised Fortran
 
 # Setup
 
@@ -177,23 +176,38 @@ A few other reasons:
 
 :::
 
-## Building the pFUnit library
+## Building the pFUnit library {.smaller}
 
 The pFUnit library is a Fortran project which can be compiled using cmake:
 
 ```{.bash}
 $ git clone --recurse-submodules --branch "v4.12.0" \
       "https://github.com/Goddard-Fortran-Ecosystem/pFUnit.git" pfunit
-$ cmake pfunit -B build \
-      -DINSTALL_PATH="build/installed" \
+$ cmake pfunit -B "pfunit/build" \
+      -DINSTALL_PATH="pfunit/build/installed" \
       -DMPI="YES" \
       -DCMAKE_Fortran_COMPILER="mpif90"
-$ cmake --build build --target install
+$ cmake --build "pfunit/build" --target install -j
 ```
+
+::: {.fragment}
+
+We can then test the build was successful using ctest:
+
+```{.bash}
+# exclude tests starting with test_derived as these are for a dependency of pFUnit
+$ ctest --test-dir "pfunit/build" --output-on-failure -E "(test_derived).*"
+```
+
+::: {.incremental}
 
 - pFunit and your project **must** use the same compiler.
 - Submodules need to be cloned via `--recurse-submodules`
 - MPI enabled pFUnit requires an MPI compiler and `-DMPI=YES`.
+
+:::
+
+:::
 
 ## Building within CMake {.smaller}
 
