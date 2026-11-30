@@ -346,6 +346,64 @@ It will be much easier when testing MPI parallelised Fortran.
 
 :::
 
+## Fortran derived-types {.smaller}
+
+To obfuscate much of its inner workings, pFUnit utilises Fortran derived-types
+and inheritance.
+
+::: {.columns}
+
+::: {.column}
+
+#### Abstract parent type
+
+```{.f90}
+type, abstract :: ParentType
+contains
+    procedure(toString), deferred :: toString
+end type ParentType
+
+abstract interface
+  function toString(this) result(string)
+      import ParentType
+      class (ParentType), intent(in) :: this
+      character(:), allocatable :: string
+  end function toString
+end interface
+```
+
+:::
+
+::: {.column}
+
+#### Concrete child type
+
+```{.f90}
+type, extends(ParentType) :: ChildType
+    character(len=100) :: description
+contains
+    procedure :: toString => childToString
+end type ChildType
+
+function childToString(this) result(string)
+    class (ChildType), intent(in) :: this
+    character(:), allocatable :: string
+
+    string = trim(this%description)
+end function childToString
+```
+
+:::
+
+:::
+
+::: {.incremental}
+
+- Forces tests to be written following a set pattern.
+- Allows a single test runner to handle a wide variety of tests.
+
+:::
+
 ## Basic to parameterised pFUnit
 
 What problems are there with the test we've just written? What happens in the
