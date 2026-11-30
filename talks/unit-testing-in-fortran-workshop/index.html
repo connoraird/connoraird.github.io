@@ -352,17 +352,17 @@ Connor Aird
 <section class="slide level2 smaller">
 <h2>Building the pFUnit library</h2>
 <p>The pFUnit library is a Fortran project which can be compiled using cmake:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="ex">$</span> git clone <span class="at">--recurse-submodules</span> <span class="at">--branch</span> <span class="st">"v4.12.0"</span> <span class="dt">\</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="fu">git</span> clone <span class="at">--recurse-submodules</span> <span class="at">--branch</span> <span class="st">"v4.12.0"</span> <span class="dt">\</span></span>
 <span id="cb2-2"><a aria-label="2"></a>      <span class="st">"https://github.com/Goddard-Fortran-Ecosystem/pFUnit.git"</span> pfunit</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="ex">$</span> cmake pfunit <span class="at">-B</span> <span class="st">"pfunit/build"</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">cmake</span> pfunit <span class="at">-B</span> <span class="st">"pfunit/build"</span> <span class="dt">\</span></span>
 <span id="cb2-4"><a aria-label="4"></a>      <span class="at">-DINSTALL_PATH</span><span class="op">=</span><span class="st">"pfunit/build/installed"</span> <span class="dt">\</span></span>
 <span id="cb2-5"><a aria-label="5"></a>      <span class="at">-DMPI</span><span class="op">=</span><span class="st">"YES"</span> <span class="dt">\</span></span>
 <span id="cb2-6"><a aria-label="6"></a>      <span class="at">-DCMAKE_Fortran_COMPILER</span><span class="op">=</span><span class="st">"mpif90"</span></span>
-<span id="cb2-7"><a aria-label="7"></a><span class="ex">$</span> cmake <span class="at">--build</span> <span class="st">"pfunit/build"</span> <span class="at">--target</span> install <span class="at">-j</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a aria-label="7"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="st">"pfunit/build"</span> <span class="at">--target</span> install <span class="at">-j</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <p>We can then test the build was successful using ctest:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="co"># exclude tests starting with test_derived as these are for a dependency of pFUnit</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="ex">$</span> ctest <span class="at">--test-dir</span> <span class="st">"pfunit/build"</span> <span class="at">--output-on-failure</span> <span class="at">-E</span> <span class="st">"(test_derived).*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a aria-label="2"></a><span class="ex">ctest</span> <span class="at">--test-dir</span> <span class="st">"pfunit/build"</span> <span class="at">--output-on-failure</span> <span class="at">-E</span> <span class="st">"(test_derived).*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li class="fragment">pFunit and your project <strong>must</strong> use the same compiler.</li>
 <li class="fragment">Submodules need to be cloned via <code>--recurse-submodules</code></li>
