@@ -181,13 +181,13 @@ A few other reasons:
 The pFUnit library is a Fortran project which can be compiled using cmake:
 
 ```{.bash}
-$ git clone --recurse-submodules --branch "v4.12.0" \
+git clone --recurse-submodules --branch "v4.12.0" \
       "https://github.com/Goddard-Fortran-Ecosystem/pFUnit.git" pfunit
-$ cmake pfunit -B "pfunit/build" \
+cmake pfunit -B "pfunit/build" \
       -DINSTALL_PATH="pfunit/build/installed" \
       -DMPI="YES" \
       -DCMAKE_Fortran_COMPILER="mpif90"
-$ cmake --build "pfunit/build" --target install -j
+cmake --build "pfunit/build" --target install -j
 ```
 
 ::: {.fragment}
@@ -196,7 +196,7 @@ We can then test the build was successful using ctest:
 
 ```{.bash}
 # exclude tests starting with test_derived as these are for a dependency of pFUnit
-$ ctest --test-dir "pfunit/build" --output-on-failure -E "(test_derived).*"
+ctest --test-dir "pfunit/build" --output-on-failure -E "(test_derived).*"
 ```
 
 ::: {.incremental}
