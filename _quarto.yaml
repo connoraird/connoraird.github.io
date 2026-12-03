@@ -46,6 +46,7 @@ format:
 resources:
   - particles
   - posters
+  - walks
 
 website:
   favicon: assets/favicon.ico
@@ -62,6 +63,8 @@ website:
         href: talks.qmd
       - text: Projects
         href: projects.qmd
+      - text: Wainwrights
+        href: wainwrights.qmd
       - text: Posters
         href: posters.qmd
     tools:
