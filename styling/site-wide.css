@@ -30,6 +30,51 @@ a:not(.btn):hover {
   color: #fff;
 }
 
+.navbar a.nav-link:hover,
+.navbar a.nav-link:focus-visible,
+.navbar a.navbar-brand:hover,
+.navbar a.navbar-brand:focus-visible,
+.navbar a.quarto-navigation-tool:hover,
+.navbar a.quarto-navigation-tool:focus-visible,
+.navbar .quarto-search-button:hover,
+.navbar .quarto-search-button:focus-visible {
+  color: var(--site-accent);
+}
+
+.navbar a.quarto-navigation-tool:hover i,
+.navbar a.quarto-navigation-tool:focus-visible i,
+.navbar .quarto-search-button:hover i,
+.navbar .quarto-search-button:focus-visible i {
+  color: var(--site-accent);
+}
+
+.navbar a.quarto-navigation-tool:hover svg,
+.navbar a.quarto-navigation-tool:focus-visible svg,
+.navbar .quarto-search-button:hover svg,
+.navbar .quarto-search-button:focus-visible svg {
+  fill: var(--site-accent);
+}
+
+.navbar #quarto-search button:hover,
+.navbar #quarto-search button:focus-visible {
+  border-color: var(--site-accent);
+  background-color: rgba(99, 205, 187, 0.12);
+  color: var(--site-accent);
+}
+
+.navbar #quarto-search button:hover svg,
+.navbar #quarto-search button:focus-visible svg {
+  fill: var(--site-accent);
+  color: var(--site-accent);
+}
+
+.navbar .navbar-toggler:hover,
+.navbar .navbar-toggler:focus-visible {
+  border-color: var(--site-accent);
+  background-color: rgba(99, 205, 187, 0.12);
+  color: var(--site-accent);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
