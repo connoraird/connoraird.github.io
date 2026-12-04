@@ -183,6 +183,50 @@
   margin: 1.25rem 0 0;
 }
 
+.wainwright-walk-log {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(99, 205, 187, 0.3);
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    120deg,
+    rgba(99, 205, 187, 0.1),
+    rgba(255, 255, 255, 0.02)
+  );
+}
+
+.wainwright-walk-log h2 {
+  margin: 0 0 0.75rem;
+}
+
+.wainwright-walk-table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.wainwright-walk-table caption {
+  color: var(--bs-secondary-color);
+}
+
+.wainwright-walk-table th,
+.wainwright-walk-table td {
+  vertical-align: top;
+}
+
+.wainwright-walk-row {
+  cursor: pointer;
+}
+
+.wainwright-walk-row:focus-visible > * {
+  outline: 2px solid #63cdbb;
+  outline-offset: -2px;
+}
+
+.wainwright-date-sort {
+  padding: 0.4rem 0.65rem;
+  white-space: nowrap;
+}
+
 #peak-search-form label {
   display: block;
   margin-bottom: 0.35rem;
@@ -243,6 +287,17 @@
 .wainwright-popup p {
   margin: 0.45rem 0;
   white-space: pre-line;
+}
+
+.wainwright-walk-entry + .wainwright-walk-entry {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.wainwright-walk-entry h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
 }
 
 .wainwright-popup figure {

@@ -118,6 +118,181 @@ function createWainwrightControls(container, totalPeaks) {
   };
 }
 
+function appendWalkPhotos(container, photos) {
+  for (const photo of photos) {
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = photo.alt;
+    image.loading = "lazy";
+    figure.append(image);
+    if (photo.caption) {
+      const caption = document.createElement("figcaption");
+      caption.textContent = photo.caption;
+      figure.append(caption);
+    }
+    container.append(figure);
+  }
+}
+
+function createWalkPopup(walk, walkLabel) {
+  const popup = document.createElement("article");
+  popup.className = "wainwright-popup wainwright-walk-popup";
+
+  const heading = document.createElement("h2");
+  heading.textContent = walk.name || walkLabel;
+  popup.append(heading);
+
+  if (walk.date) {
+    const date = document.createElement("p");
+    date.textContent = `Completed ${walk.date}`;
+    popup.append(date);
+  }
+  if (walk.notes) {
+    const notes = document.createElement("p");
+    notes.textContent = walk.notes;
+    popup.append(notes);
+  }
+
+  for (const peak of walk.peaks) {
+    const peakDetails = document.createElement("div");
+    peakDetails.className = "wainwright-walk-entry";
+    const peakHeading = document.createElement("h3");
+    peakHeading.textContent = peak.name;
+    peakDetails.append(peakHeading);
+    if (peak.notes) {
+      const notes = document.createElement("p");
+      notes.textContent = peak.notes;
+      peakDetails.append(notes);
+    }
+    appendWalkPhotos(peakDetails, [
+      ...(walk.photos ?? []),
+      ...(peak.photos ?? []),
+    ]);
+    popup.append(peakDetails);
+  }
+
+  return popup;
+}
+
+function renderWalksTable(container, walks, onSelectWalk) {
+  const section = document.createElement("section");
+  section.className = "wainwright-walk-log";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Walk log";
+  section.append(heading);
+
+  if (walks.length === 0) {
+    const emptyState = document.createElement("p");
+    emptyState.textContent = "No walks recorded yet.";
+    section.append(emptyState);
+    container.replaceChildren(section);
+    return;
+  }
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Select a row to zoom to the walk and view its notes and photos.";
+  section.append(description);
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-responsive";
+  const table = document.createElement("table");
+  table.className = "table table-striped table-hover wainwright-walk-table";
+  const caption = document.createElement("caption");
+  caption.textContent = "Completed Wainwright walks";
+  table.append(caption);
+
+  const tableHead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  const dateHeader = document.createElement("th");
+  dateHeader.scope = "col";
+  const sortButton = document.createElement("button");
+  sortButton.className = "btn btn-link wainwright-date-sort";
+  sortButton.type = "button";
+  dateHeader.append(sortButton);
+
+  const walkHeader = document.createElement("th");
+  walkHeader.scope = "col";
+  walkHeader.textContent = "Walk";
+  const peaksHeader = document.createElement("th");
+  peaksHeader.scope = "col";
+  peaksHeader.textContent = "Peaks";
+  headerRow.append(dateHeader, walkHeader, peaksHeader);
+  tableHead.append(headerRow);
+  table.append(tableHead);
+
+  const tableBody = document.createElement("tbody");
+  table.append(tableBody);
+  wrapper.append(table);
+  section.append(wrapper);
+
+  let dateAscending = false;
+  const renderRows = () => {
+    const sortedWalks = walks
+      .map((walk, index) => ({ walk, index }))
+      .sort((left, right) => {
+        const leftDate = Date.parse(left.walk.date ?? "");
+        const rightDate = Date.parse(right.walk.date ?? "");
+        const leftHasDate = Number.isFinite(leftDate);
+        const rightHasDate = Number.isFinite(rightDate);
+
+        if (leftHasDate !== rightHasDate) return leftHasDate ? -1 : 1;
+        if (!leftHasDate) return left.index - right.index;
+
+        const dateOrder = dateAscending
+          ? leftDate - rightDate
+          : rightDate - leftDate;
+        return dateOrder || left.index - right.index;
+      });
+
+    tableBody.replaceChildren(
+      ...sortedWalks.map(({ walk, index }) => {
+        const row = document.createElement("tr");
+        const walkLabel = walk.name || `Walk ${index + 1}`;
+        row.className = "wainwright-walk-row";
+        row.tabIndex = 0;
+        row.setAttribute("aria-label", `Show ${walkLabel} on the map`);
+        const dateCell = document.createElement("td");
+        dateCell.textContent = walk.date || "Date not recorded";
+        const walkCell = document.createElement("td");
+        walkCell.textContent = walkLabel;
+        const peaksCell = document.createElement("td");
+        peaksCell.textContent = walk.peaks.map((peak) => peak.name).join(", ");
+        row.append(dateCell, walkCell, peaksCell);
+        row.addEventListener("click", () => onSelectWalk(walk, walkLabel));
+        row.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onSelectWalk(walk, walkLabel);
+          }
+        });
+        return row;
+      }),
+    );
+
+    dateHeader.setAttribute(
+      "aria-sort",
+      dateAscending ? "ascending" : "descending",
+    );
+    sortButton.textContent = dateAscending ? "Date ↑" : "Date ↓";
+    sortButton.setAttribute(
+      "aria-label",
+      `Sort walks by completion date; ${
+        dateAscending ? "oldest first" : "newest first"
+      }`,
+    );
+  };
+  sortButton.addEventListener("click", () => {
+    dateAscending = !dateAscending;
+    renderRows();
+  });
+  renderRows();
+
+  container.replaceChildren(section);
+}
+
 async function loadWainwrightMap() {
   const status = document.getElementById("map-status");
   const mapElement = document.getElementById("wainwright-map");
@@ -136,10 +311,11 @@ async function loadWainwrightMap() {
     throw new Error("Could not load the peak or walk data.");
   }
 
-  const [peaks, walks] = await Promise.all([
+  const [peaks, walkData] = await Promise.all([
     peaksResponse.json(),
     walksResponse.json(),
   ]);
+  const { walks, walksByPeak } = normalizeWalkData(walkData, peaks);
   const {
     progressBar,
     progressFill,
@@ -156,8 +332,8 @@ async function loadWainwrightMap() {
     document.getElementById("wainwright-controls"),
     peaks.length,
   );
-  const walkedCount = peaks.filter((peak) =>
-    Object.hasOwn(walks, peak.name),
+  const walkedCount = peaks.filter(
+    (peak) => walksByPeak.get(peak.name).length > 0,
   ).length;
   progressBar.setAttribute("aria-valuemax", `${peaks.length}`);
   progressBar.setAttribute("aria-valuenow", "0");
@@ -206,7 +382,8 @@ async function loadWainwrightMap() {
   const markers = L.featureGroup();
   const peakMarkers = new Map();
   for (const peak of peaks) {
-    const walked = Object.hasOwn(walks, peak.name);
+    const peakWalks = walksByPeak.get(peak.name);
+    const walked = peakWalks.length > 0;
     const markerLabel = walked ? `${peak.name} (walked)` : peak.name;
     const iconSize = walked ? [25, 41] : [17, 27];
     const iconAnchor = walked ? [12, 41] : [8, 27];
@@ -243,19 +420,33 @@ async function loadWainwrightMap() {
     elevation.textContent = `${peak.heightMetres} m`;
     popup.append(elevation);
 
-    const walk = walks[peak.name];
-    if (walk?.date) {
-      const date = document.createElement("p");
-      date.textContent = walk.date;
-      popup.append(date);
-    }
-    if (walk?.notes) {
-      const notes = document.createElement("p");
-      notes.textContent = walk.notes;
-      popup.append(notes);
-    }
-    if (walk?.photos?.length) {
-      for (const photo of walk.photos) {
+    for (const [index, walkEntry] of peakWalks.entries()) {
+      const { walk, peak: walkPeak } = walkEntry;
+      const walkDetails = document.createElement("div");
+      walkDetails.className = "wainwright-walk-entry";
+      const walkHeading = document.createElement("h3");
+      walkHeading.textContent =
+        walk.name || (walk.date ? `Walk on ${walk.date}` : `Walk ${index + 1}`);
+      walkDetails.append(walkHeading);
+
+      if (walk.date) {
+        const date = document.createElement("p");
+        date.textContent = walk.date;
+        walkDetails.append(date);
+      }
+      if (walk.notes) {
+        const notes = document.createElement("p");
+        notes.textContent = walk.notes;
+        walkDetails.append(notes);
+      }
+      if (walkPeak.notes) {
+        const notes = document.createElement("p");
+        notes.textContent = walkPeak.notes;
+        walkDetails.append(notes);
+      }
+
+      const photos = [...(walk.photos ?? []), ...(walkPeak.photos ?? [])];
+      for (const photo of photos) {
         const figure = document.createElement("figure");
         const image = document.createElement("img");
         image.src = photo.src;
@@ -267,10 +458,18 @@ async function loadWainwrightMap() {
           caption.textContent = photo.caption;
           figure.append(caption);
         }
-        popup.append(figure);
+        walkDetails.append(figure);
       }
+      if (!walk.date && !walk.notes && !walkPeak.notes && photos.length === 0) {
+        const emptyState = document.createElement("p");
+        emptyState.textContent =
+          "No walk notes or photos yet. Add them in walks/walks.json.";
+        walkDetails.append(emptyState);
+      }
+      popup.append(walkDetails);
     }
-    if (!walk?.date && !walk?.notes && !walk?.photos?.length) {
+
+    if (peakWalks.length === 0) {
       const emptyState = document.createElement("p");
       emptyState.textContent =
         "No walk notes or photos yet. Add them in walks/walks.json.";
@@ -286,6 +485,40 @@ async function loadWainwrightMap() {
   const allPeaksBounds = markers.getBounds().pad(0.08);
   map.fitBounds(allPeaksBounds);
   status.textContent = `${peaks.length} Wainwright peaks shown. Select a pin to view its walk details.`;
+
+  function showWalk(walk, walkLabel) {
+    const walkMarkers = L.featureGroup(
+      walk.peaks.map((peak) => peakMarkers.get(peak.name)),
+    );
+    const walkBounds = walkMarkers.getBounds();
+    const walkCenter = walkBounds.getCenter();
+    mapElement.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "center",
+    });
+
+    if (walk.peaks.length === 1) {
+      map.setView(walkCenter, Math.max(map.getZoom(), 13));
+    } else {
+      map.fitBounds(walkBounds.pad(0.25), {
+        maxZoom: 13,
+        padding: [32, 32],
+      });
+    }
+
+    L.popup({ maxWidth: 380 })
+      .setLatLng(walkCenter)
+      .setContent(createWalkPopup(walk, walkLabel))
+      .openOn(map);
+  }
+
+  renderWalksTable(
+    document.getElementById("wainwright-walks"),
+    walks,
+    showWalk,
+  );
 
   function showSelectedPeak() {
     const searchTerm = searchInput.value.trim().toLocaleLowerCase();

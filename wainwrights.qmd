@@ -10,6 +10,7 @@ format:
     include-after-body:
       - text: |
           <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+          <script src="walks/data.js"></script>
           <script src="walks/map.js"></script>
 ---
 
@@ -22,6 +23,8 @@ photos.
 
 <p id="map-status" role="status" aria-live="polite">Loading the map…</p>
 
+<div id="wainwright-walks"></div>
+
 Peak locations are from the
 [Wainwright Peaks dataset](https://github.com/thomaswilsonxyz/wainwright-peaks),
 based on the Database of British and Irish Hills v17.4, and are used under the
@@ -31,23 +34,42 @@ Map tiles and map data are ©
 
 ## Adding your walk notes and photos
 
-Add an entry to `walks/walks.json` using the fell name exactly as it appears on
-the map. Each entry counts as a completed walk, highlights that fell's pin, and
-updates your progress. Put your photos in `walks/photos/` and use their paths in
-the `src` fields. Notes and photo captions support plain text.
+Add one object per walk to the `walks/walks.json` array. List every fell reached
+on that walk in `peaks`, using the names exactly as they appear on the map. Each
+peak can have its own notes and photos; walk-level notes describe the route. The
+date and walk name appear in each peak's popup, and the walk log below the map
+is sortable by completion date. Put photos in `walks/photos/` and use their
+paths in the `src` fields. Notes and photo captions support plain text. Existing
+peak-keyed data and older string-only `peaks` entries are still supported.
 
 ```json
-{
-  "Scafell Pike": {
+[
+  {
     "date": "2026-06-14",
+    "name": "Catbells and Maiden Moor",
     "notes": "Add your notes about the route, weather, and highlights here.",
-    "photos": [
+    "peaks": [
       {
-        "src": "walks/photos/scafell-pike-2026-06-14.jpg",
-        "alt": "View from the summit of Scafell Pike",
-        "caption": "A view from the summit."
+        "name": "Catbells",
+        "photos": [
+          {
+            "src": "walks/photos/catbells-summit-2026-06-14.jpg",
+            "alt": "View from the Catbells summit",
+            "caption": "The view from Catbells."
+          }
+        ]
+      },
+      {
+        "name": "Maiden Moor",
+        "photos": [
+          {
+            "src": "walks/photos/maiden-moor-summit-2026-06-14.jpg",
+            "alt": "View from the Maiden Moor summit",
+            "caption": "The view from Maiden Moor."
+          }
+        ]
       }
     ]
   }
-}
+]
 ```
