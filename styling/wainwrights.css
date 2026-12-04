@@ -74,8 +74,55 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
 }
 
-.leaflet-marker-icon.walked-peak-marker {
-  filter: hue-rotate(-55deg) saturate(1.4);
+.leaflet-marker-icon.walked-peak-marker,
+.leaflet-marker-icon.unwalked-peak-marker {
+  border: 0;
+  background: transparent;
+}
+
+.wainwright-pin-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.leaflet-marker-icon.walked-peak-marker .wainwright-pin-image {
+  filter: hue-rotate(-75deg) saturate(1.6)
+    drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.35));
+  opacity: 1;
+}
+
+.leaflet-marker-icon.unwalked-peak-marker .wainwright-pin-image {
+  filter: grayscale(1) drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.35));
+  opacity: 0.55;
+}
+
+.leaflet-marker-icon.walked-peak-marker:hover,
+.leaflet-marker-icon.unwalked-peak-marker:hover,
+.leaflet-marker-icon.walked-peak-marker:focus-visible,
+.leaflet-marker-icon.unwalked-peak-marker:focus-visible {
+  z-index: 1000 !important;
+}
+
+.leaflet-marker-icon.walked-peak-marker:hover .wainwright-pin-image,
+.leaflet-marker-icon.unwalked-peak-marker:hover .wainwright-pin-image,
+.leaflet-marker-icon.walked-peak-marker:focus-visible .wainwright-pin-image,
+.leaflet-marker-icon.unwalked-peak-marker:focus-visible .wainwright-pin-image {
+  transform: scale(1.2);
+  filter: hue-rotate(-35deg) saturate(1.7)
+    drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.35));
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wainwright-pin-image {
+    transition: none;
+  }
 }
 
 #peak-search-form {

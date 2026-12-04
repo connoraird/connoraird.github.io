@@ -26,7 +26,7 @@ function createWainwrightControls(container, totalPeaks) {
   pinLegend.append(
     legendSwatch,
     document.createTextNode(
-      "Green pins are walked; blue pins are still waiting for you.",
+      "Green pins are walked; grey pins are still waiting for you.",
     ),
   );
   progressPanel.append(
@@ -147,15 +147,28 @@ async function loadWainwrightMap() {
   for (const peak of peaks) {
     const walked = Object.hasOwn(walks, peak.name);
     const markerLabel = walked ? `${peak.name} (walked)` : peak.name;
+    const iconSize = walked ? [25, 41] : [17, 27];
+    const iconAnchor = walked ? [12, 41] : [8, 27];
+    const popupAnchor = walked ? [1, -34] : [1, -23];
     const option = document.createElement("option");
     option.value = peak.name;
     peakOptions.append(option);
 
+    const markerImage = new L.Icon.Default().createIcon();
+    markerImage.className = "wainwright-pin-image";
+    markerImage.alt = markerLabel;
+    markerImage.title = markerLabel;
+    markerImage.removeAttribute("style");
+
     const marker = L.marker([peak.latitude, peak.longitude], {
       alt: markerLabel,
       title: markerLabel,
-      icon: new L.Icon.Default({
-        className: walked ? "walked-peak-marker" : "",
+      icon: L.divIcon({
+        className: walked ? "walked-peak-marker" : "unwalked-peak-marker",
+        html: markerImage,
+        iconSize,
+        iconAnchor,
+        popupAnchor,
       }),
     });
     const popup = document.createElement("article");
