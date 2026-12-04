@@ -1,3 +1,5 @@
+const WALK_PAGE_SIZE = 6;
+
 function normalizeWalkData(walksData, peaks) {
   const peakNames = new Set(peaks.map(({ name }) => name));
   let walks;
@@ -77,6 +79,51 @@ function normalizeWalkData(walksData, peaks) {
   return { walks, walksByPeak };
 }
 
+function sortWalkEntriesNewestFirst(walkEntries) {
+  if (!Array.isArray(walkEntries)) {
+    throw new TypeError("Walk entries must be an array.");
+  }
+
+  return walkEntries
+    .map((entry, index) => ({
+      entry,
+      index,
+      timestamp: Date.parse(entry.walk.date ?? ""),
+    }))
+    .sort((left, right) => {
+      const leftHasDate = Number.isFinite(left.timestamp);
+      const rightHasDate = Number.isFinite(right.timestamp);
+      if (leftHasDate !== rightHasDate) return leftHasDate ? -1 : 1;
+      if (!leftHasDate) return left.index - right.index;
+      return right.timestamp - left.timestamp || left.index - right.index;
+    })
+    .map(({ entry }) => entry);
+}
+
+function paginateWalks(walks, requestedPage = 1) {
+  if (!Array.isArray(walks)) {
+    throw new TypeError("Walks must be an array.");
+  }
+  if (!Number.isInteger(requestedPage) || requestedPage < 1) {
+    throw new RangeError("Page number must be a positive integer.");
+  }
+
+  const pageCount = Math.max(1, Math.ceil(walks.length / WALK_PAGE_SIZE));
+  const page = Math.min(requestedPage, pageCount);
+  const startIndex = (page - 1) * WALK_PAGE_SIZE;
+  return {
+    items: walks.slice(startIndex, startIndex + WALK_PAGE_SIZE),
+    page,
+    pageCount,
+    startIndex,
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { normalizeWalkData };
+  module.exports = {
+    WALK_PAGE_SIZE,
+    normalizeWalkData,
+    paginateWalks,
+    sortWalkEntriesNewestFirst,
+  };
 }

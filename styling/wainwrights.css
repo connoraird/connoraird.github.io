@@ -195,36 +195,190 @@
   );
 }
 
+.wainwright-walk-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
 .wainwright-walk-log h2 {
-  margin: 0 0 0.75rem;
+  margin: 0;
 }
 
-.wainwright-walk-table {
-  --bs-table-bg: transparent;
-  margin-bottom: 0;
+.wainwright-walk-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.9rem;
 }
 
-.wainwright-walk-table caption {
-  color: var(--bs-secondary-color);
+.wainwright-walk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.65rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 0.2rem 0.65rem rgba(0, 0, 0, 0.08);
 }
 
-.wainwright-walk-table th,
-.wainwright-walk-table td {
-  vertical-align: top;
+.wainwright-walk-date {
+  color: var(--site-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.wainwright-walk-row {
+.wainwright-walk-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wainwright-walk-peaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wainwright-walk-peak {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(99, 205, 187, 0.16);
+  color: var(--bs-body-color);
+  font: inherit;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
-.wainwright-walk-row:focus-visible > * {
+.wainwright-walk-peak:hover {
+  border-color: rgba(99, 205, 187, 0.7);
+  background: rgba(99, 205, 187, 0.28);
+}
+
+.wainwright-walk-peak:focus-visible,
+.wainwright-walk-action:focus-visible {
   outline: 2px solid #63cdbb;
-  outline-offset: -2px;
+  outline-offset: 2px;
+}
+
+.wainwright-walk-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--bs-secondary-color);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.wainwright-walk-thumbnails {
+  display: flex;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+.wainwright-walk-thumbnail {
+  position: relative;
+  flex: 0 0 5.5rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: rgba(99, 205, 187, 0.12);
+}
+
+.wainwright-walk-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wainwright-walk-thumbnail span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  padding: 0.1rem 0.25rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wainwright-walk-action {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wainwright-walk-action:hover {
+  text-decoration: underline;
+}
+
+.wainwright-walk-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(99, 205, 187, 0.25);
+}
+
+.wainwright-walk-pagination[hidden] {
+  display: none;
+}
+
+.wainwright-page-summary {
+  margin: 0;
+  color: var(--bs-secondary-color);
+}
+
+.wainwright-walk-pagination nav {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.wainwright-page-status {
+  min-width: 5.5rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .wainwright-date-sort {
   padding: 0.4rem 0.65rem;
   white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .wainwright-walk-pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wainwright-walk-pagination nav {
+    justify-content: space-between;
+  }
 }
 
 #peak-search-form label {
@@ -287,6 +441,33 @@
 .wainwright-popup p {
   margin: 0.45rem 0;
   white-space: pre-line;
+}
+
+.wainwright-peak-walk-carousel {
+  margin-top: 0.75rem;
+}
+
+.wainwright-peak-walk-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.wainwright-peak-walk-controls button {
+  min-width: 2.25rem;
+}
+
+.wainwright-peak-walk-controls button:focus-visible {
+  outline: 2px solid #63cdbb;
+  outline-offset: 2px;
+}
+
+.wainwright-peak-walk-counter {
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 .wainwright-walk-entry + .wainwright-walk-entry {
