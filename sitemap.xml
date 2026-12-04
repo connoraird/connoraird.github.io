@@ -1,51 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://connoraird.github.io/projects.html</loc>
-    <lastmod>2026-12-03T17:51:57.899Z</lastmod>
-  </url>
-  <url>
     <loc>https://connoraird.github.io/projects/cake-fellowship/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.899Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks.html</loc>
-    <lastmod>2026-12-03T17:51:57.899Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/posters/rsecon-2026/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.898Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/posters.html</loc>
-    <lastmod>2026-12-03T17:51:57.884Z</lastmod>
+    <lastmod>2026-12-04T17:05:18.369Z</lastmod>
   </url>
   <url>
     <loc>https://connoraird.github.io/talks/unit-testing-in-fortran-workshop/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.919Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.919Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2026-06-16-fortran-carpentries/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.919Z</lastmod>
+    <lastmod>2026-12-04T17:05:18.389Z</lastmod>
   </url>
   <url>
     <loc>https://connoraird.github.io/talks/2026-01-31-unit-testing-in-fortran/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.901Z</lastmod>
+    <lastmod>2026-12-04T17:05:18.371Z</lastmod>
   </url>
   <url>
-    <loc>https://connoraird.github.io/index.html</loc>
-    <lastmod>2026-12-03T17:51:57.883Z</lastmod>
+    <loc>https://connoraird.github.io/projects.html</loc>
+    <lastmod>2026-12-04T17:05:18.368Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/posters.html</loc>
+    <lastmod>2026-12-04T17:05:18.355Z</lastmod>
   </url>
   <url>
     <loc>https://connoraird.github.io/dissertation.html</loc>
-    <lastmod>2026-12-03T17:51:57.883Z</lastmod>
+    <lastmod>2026-12-04T17:05:18.354Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/posters/rsecon-2026/index.html</loc>
+    <lastmod>2026-12-04T17:05:18.368Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/wainwrights.html</loc>
+    <lastmod>2026-12-04T17:05:18.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/index.html</loc>
+    <lastmod>2026-12-04T17:05:18.354Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html</loc>
+    <lastmod>2026-12-04T17:05:18.370Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2026-06-16-fortran-carpentries/index.html</loc>
+    <lastmod>2026-12-04T17:05:18.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html</loc>
+    <lastmod>2026-12-04T17:05:18.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks.html</loc>
+    <lastmod>2026-12-04T17:05:18.370Z</lastmod>
   </url>
 </urlset>
