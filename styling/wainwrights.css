@@ -8,7 +8,8 @@
 }
 
 .wainwright-progress {
-  max-width: 46rem;
+  width: 100%;
+  box-sizing: border-box;
   margin: 1.25rem 0;
   padding: 1rem 1.1rem 0.6rem;
   border: 1px solid rgba(99, 205, 187, 0.3);
@@ -27,27 +28,70 @@
   margin-bottom: 0.45rem;
 }
 
-#walk-progress {
-  display: block;
-  width: 100%;
-  height: 1rem;
-  accent-color: var(--site-accent);
+.walk-progress-track {
+  position: relative;
 }
 
-#walk-progress::-webkit-progress-bar {
+#walk-progress {
+  overflow: hidden;
+  width: 100%;
+  height: 1rem;
   border-radius: 999px;
   background: rgba(99, 205, 187, 0.14);
 }
 
-#walk-progress::-webkit-progress-value {
-  border-radius: 999px;
-  background: linear-gradient(90deg, #63cdbb, #b5e66f);
-  transition: width 0.35s ease;
+.walk-progress-boots {
+  position: absolute;
+  top: 50%;
+  left: var(--walk-progress);
+  z-index: 1;
+  width: 2.2rem;
+  height: 1.8rem;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left var(--walk-progress-duration, 5s) ease-in-out;
 }
 
-#walk-progress::-moz-progress-bar {
+.walk-progress-boot {
+  position: absolute;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.walk-progress-boot:first-child {
+  bottom: 0;
+  left: 0;
+}
+
+.walk-progress-boot:last-child {
+  top: 0;
+  right: 0;
+}
+
+.walk-progress-boots.is-walking .walk-progress-boot {
+  animation: wainwright-boot-step 0.35s ease-in-out infinite alternate;
+}
+
+.walk-progress-boots.is-walking .walk-progress-boot:last-child {
+  animation-delay: 0.175s;
+}
+
+@keyframes wainwright-boot-step {
+  from {
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  to {
+    transform: translateY(-0.2rem) rotate(10deg);
+  }
+}
+
+.walk-progress-fill {
+  width: 0;
+  height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #63cdbb, #b5e66f);
+  transition: width var(--walk-progress-duration, 5s) ease-in-out;
 }
 
 #walk-progress-message {
@@ -122,6 +166,15 @@
 @media (prefers-reduced-motion: reduce) {
   .wainwright-pin-image {
     transition: none;
+  }
+
+  .walk-progress-boots,
+  .walk-progress-fill {
+    transition: none;
+  }
+
+  .walk-progress-boots.is-walking .walk-progress-boot {
+    animation: none;
   }
 }
 

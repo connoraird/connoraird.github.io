@@ -1,3 +1,5 @@
+const WALK_PROGRESS_ANIMATION_DURATION_MS = 5000;
+
 function createWainwrightControls(container, totalPeaks) {
   const progressPanel = document.createElement("div");
   progressPanel.className = "wainwright-progress";
@@ -11,10 +13,36 @@ function createWainwrightControls(container, totalPeaks) {
   progressCount.id = "walk-progress-count";
   progressHeading.append(progressTitle, progressCount);
 
-  const progressBar = document.createElement("progress");
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "walk-progress-track";
+  progressTrack.style.setProperty("--walk-progress", "0%");
+  progressTrack.style.setProperty(
+    "--walk-progress-duration",
+    `${WALK_PROGRESS_ANIMATION_DURATION_MS}ms`,
+  );
+
+  const progressBar = document.createElement("div");
   progressBar.id = "walk-progress";
-  progressBar.max = totalPeaks;
+  progressBar.setAttribute("role", "progressbar");
+  progressBar.setAttribute("aria-valuemin", "0");
+  progressBar.setAttribute("aria-valuemax", `${totalPeaks}`);
+  progressBar.setAttribute("aria-valuenow", "0");
   progressBar.setAttribute("aria-label", "Wainwright peaks walked");
+
+  const progressFill = document.createElement("div");
+  progressFill.className = "walk-progress-fill";
+  progressBar.append(progressFill);
+
+  const progressBoots = document.createElement("span");
+  progressBoots.className = "walk-progress-boots";
+  progressBoots.setAttribute("aria-hidden", "true");
+  for (let index = 0; index < 2; index += 1) {
+    const boot = document.createElement("span");
+    boot.className = "walk-progress-boot";
+    boot.textContent = "🥾";
+    progressBoots.append(boot);
+  }
+  progressTrack.append(progressBar, progressBoots);
 
   const progressMessage = document.createElement("p");
   progressMessage.id = "walk-progress-message";
@@ -31,7 +59,7 @@ function createWainwrightControls(container, totalPeaks) {
   );
   progressPanel.append(
     progressHeading,
-    progressBar,
+    progressTrack,
     progressMessage,
     pinLegend,
   );
@@ -77,6 +105,9 @@ function createWainwrightControls(container, totalPeaks) {
   container.replaceChildren(progressPanel, searchForm);
   return {
     progressBar,
+    progressFill,
+    progressTrack,
+    progressBoots,
     progressCount,
     progressMessage,
     searchForm,
@@ -111,6 +142,9 @@ async function loadWainwrightMap() {
   ]);
   const {
     progressBar,
+    progressFill,
+    progressTrack,
+    progressBoots,
     progressCount,
     progressMessage,
     searchForm,
@@ -125,8 +159,35 @@ async function loadWainwrightMap() {
   const walkedCount = peaks.filter((peak) =>
     Object.hasOwn(walks, peak.name),
   ).length;
-  progressBar.max = peaks.length;
-  progressBar.value = walkedCount;
+  progressBar.setAttribute("aria-valuemax", `${peaks.length}`);
+  progressBar.setAttribute("aria-valuenow", "0");
+  const progressPercent =
+    peaks.length === 0 ? 0 : (walkedCount / peaks.length) * 100;
+  const finishProgress = () => {
+    progressBar.setAttribute("aria-valuenow", `${walkedCount}`);
+    progressBar.setAttribute(
+      "aria-valuetext",
+      `${walkedCount} of ${peaks.length} peaks walked`,
+    );
+    progressFill.style.width = `${progressPercent}%`;
+    progressTrack.style.setProperty("--walk-progress", `${progressPercent}%`);
+  };
+  if (
+    progressPercent === 0 ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    finishProgress();
+  } else {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        progressBoots.classList.add("is-walking");
+        finishProgress();
+        window.setTimeout(() => {
+          progressBoots.classList.remove("is-walking");
+        }, WALK_PROGRESS_ANIMATION_DURATION_MS);
+      }),
+    );
+  }
   progressCount.textContent = `${walkedCount} of ${peaks.length} peaks walked`;
   progressMessage.textContent =
     walkedCount === 0
