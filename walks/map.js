@@ -8,7 +8,7 @@ function createWainwrightControls(container, totalPeaks) {
   const progressHeading = document.createElement("div");
   progressHeading.className = "wainwright-progress-heading";
   const progressTitle = document.createElement("strong");
-  progressTitle.textContent = "Wainwright adventure";
+  progressTitle.textContent = "Wainwrights walked so far";
   const progressCount = document.createElement("span");
   progressCount.id = "walk-progress-count";
   progressHeading.append(progressTitle, progressCount);
@@ -54,7 +54,7 @@ function createWainwrightControls(container, totalPeaks) {
   pinLegend.append(
     legendSwatch,
     document.createTextNode(
-      "Green pins are walked; grey pins are still waiting for you.",
+      "Green pins are walked; grey pins are still waiting.",
     ),
   );
   progressPanel.append(
@@ -449,10 +449,10 @@ async function loadWainwrightMap() {
   progressCount.textContent = `${walkedCount} of ${peaks.length} peaks walked`;
   progressMessage.textContent =
     walkedCount === 0
-      ? "Your first summit is waiting!"
+      ? "No wainwrights walked yet!"
       : walkedCount === peaks.length
-        ? "Every Wainwright walked — you're a legend!"
-        : `${peaks.length - walkedCount} peaks to go. Keep climbing!`;
+        ? "Every Wainwright walked!"
+        : `${peaks.length - walkedCount} peaks to go.`;
 
   const map = L.map(mapElement);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -619,7 +619,7 @@ async function loadWainwrightMap() {
   markers.addTo(map);
   const allPeaksBounds = markers.getBounds().pad(0.08);
   map.fitBounds(allPeaksBounds);
-  status.textContent = `${peaks.length} Wainwright peaks shown. Select a pin to view its walk details.`;
+  status.textContent = `${peaks.length} Wainwright peaks shown. Select a pin to view its details.`;
 
   function scrollMapIntoView() {
     mapElement.scrollIntoView({

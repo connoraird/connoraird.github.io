@@ -1,5 +1,5 @@
 ---
-title: Wainwrights
+title: Walking the Wainwrights
 subtitle: Walks, notes, and photos from the Lake District
 format:
   html:
@@ -14,16 +14,15 @@ format:
           <script src="walks/map.js"></script>
 ---
 
-Explore the Wainwright fells on the map. Select a pin to see walk notes and
-photos.
+Explore the
+[Wainwright fells](https://www.walklakes.co.uk/hills/wainwrights.html) on the
+map. Select a pin to see peak details, walk notes and photos.
 
 <div id="wainwright-controls"></div>
 
 <div id="wainwright-map" role="application" aria-label="Map of the Wainwright fells in the Lake District"></div>
 
 <p id="map-status" role="status" aria-live="polite">Loading the map…</p>
-
-<div id="wainwright-walks"></div>
 
 Peak locations are from the
 [Wainwright Peaks dataset](https://github.com/thomaswilsonxyz/wainwright-peaks),
@@ -32,44 +31,4 @@ based on the Database of British and Irish Hills v17.4, and are used under the
 Map tiles and map data are ©
 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
-## Adding your walk notes and photos
-
-Add one object per walk to the `walks/walks.json` array. List every fell reached
-on that walk in `peaks`, using the names exactly as they appear on the map. Each
-peak can have its own notes and photos; walk-level notes describe the route. The
-date and walk name appear in each peak's popup, and the walk log below the map
-is sortable by completion date. Put photos in `walks/photos/` and use their
-paths in the `src` fields. Notes and photo captions support plain text. Existing
-peak-keyed data and older string-only `peaks` entries are still supported.
-
-```json
-[
-  {
-    "date": "2026-06-14",
-    "name": "Catbells and Maiden Moor",
-    "notes": "Add your notes about the route, weather, and highlights here.",
-    "peaks": [
-      {
-        "name": "Catbells",
-        "photos": [
-          {
-            "src": "walks/photos/catbells-summit-2026-06-14.jpg",
-            "alt": "View from the Catbells summit",
-            "caption": "The view from Catbells."
-          }
-        ]
-      },
-      {
-        "name": "Maiden Moor",
-        "photos": [
-          {
-            "src": "walks/photos/maiden-moor-summit-2026-06-14.jpg",
-            "alt": "View from the Maiden Moor summit",
-            "caption": "The view from Maiden Moor."
-          }
-        ]
-      }
-    ]
-  }
-]
-```
+<div id="wainwright-walks"></div>
