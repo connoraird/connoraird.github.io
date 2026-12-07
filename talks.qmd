@@ -17,6 +17,10 @@ listing:
   field-display-names:
     subtitle: Event
   categories: true
+  page-size: 4
+  sort: date desc
+  type: default
+  filter-ui: true
   fields:
     - categories
     - date
@@ -25,7 +29,4 @@ listing:
     - author
     - recording
     - image
-  page-size: 4
-  sort: date desc
-  type: default
 ---

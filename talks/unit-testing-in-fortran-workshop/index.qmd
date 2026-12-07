@@ -8,6 +8,7 @@ subtitle: "Instructor companion slides"
 title: "Unit testing in Fortran workshop"
 logo: /assets/ucl_logo_light.png
 type: talk
+project: cake-fellowship
 categories:
   - fortran
   - testing

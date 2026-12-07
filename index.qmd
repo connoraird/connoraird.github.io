@@ -12,8 +12,8 @@ links:
 listing:
   id: updates-listing
   contents:
+    - blog
     - posters
-    - projects
     - talks
   date-format: iso
   exclude:

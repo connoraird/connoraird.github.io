@@ -1,0 +1,29 @@
+---
+title: Blog
+aliases:
+  - /blog/
+subtitle: A collection of blog posts written by me.
+format:
+  html:
+    page-layout: full
+    css:
+      - styling/listings.css
+listing:
+  contents: blog
+  date-format: iso
+  exclude:
+    title: Page Not Found
+  page-size: 4
+  sort: date desc
+  type: default
+  filter-ui: true
+  categories: true
+  fields:
+    - date
+    - title
+    - subtitle
+    - author
+    - categories
+    - image
+    - type
+---

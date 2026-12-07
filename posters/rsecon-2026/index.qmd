@@ -9,7 +9,7 @@ author:
   - "[Saransh Chopra](https://github.com/Saransh-cpp)"
   - "[Nicolas Tessore](https://github.com/ntessore)"
 date: 2026-09-09
-type: Fellowship
+type: Poster
 image: /_includes/python-logo.png
 format:
   html:
