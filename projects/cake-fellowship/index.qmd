@@ -7,7 +7,11 @@ author: Connor Aird
 date: 2026-07-01
 type: Fellowship
 image: /_includes/cake-logo.png
-format: html
+format:
+  html:
+    css:
+      - ../../styling/site-wide.css
+      - ../../styling/detail-pages.css
 categories:
   - award
   - teaching
@@ -15,10 +19,15 @@ categories:
   - testing
 ---
 
+::: {.project-intro}
+
 I have been successful in securing a DRI Knowledge Exchange Fellowships in the
 [second cohort of CAKE fellows](https://www.cake.ac.uk/ke-fellowships/cohort2).
 
-### Abstract
+<img src="../../_includes/cake-logo.png" alt="CAKE Knowledge Exchange Fellowship logo" class="project-logo">
+:::
+
+## Abstract
 
 Fortran research software underpins much of the UK’s scientific computing
 infrastructure, yet key software engineering practices such as unit testing are

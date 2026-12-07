@@ -1,6 +1,7 @@
+const particleScriptUrl = document.currentScript.src;
+
 function choose_particles_config() {
-  let base_path = "particles/";
-  let config = base_path + "default.json";
+  let config = "default.json";
 
   let date = new Date();
   let month = date.getMonth();
@@ -8,14 +9,14 @@ function choose_particles_config() {
 
   // Winter in December
   if (month == 11) {
-    config = base_path + "winter.json";
+    config = "winter.json";
   }
   // New Year
   if ((month == 11 && day == 31) || (month == 0 && day == 1)) {
-    config = base_path + "new-year.json";
+    config = "new-year.json";
   }
 
-  return config;
+  return new URL(config, particleScriptUrl).href;
 }
 
 document.addEventListener("DOMContentLoaded", function () {

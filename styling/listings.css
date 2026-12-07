@@ -81,10 +81,10 @@
 div.quarto-post .listing-categories .listing-category {
   display: inline-flex;
   padding: 0.2rem 0.65rem;
-  border: 1px solid rgba(99, 205, 187, 0.28);
+  border: 1px solid rgba(99, 205, 187, 0.3);
   border-radius: 999px;
-  background-color: rgba(99, 205, 187, 0.08);
-  color: var(--site-accent);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--bs-body-color);
   font-size: 0.8em;
   font-weight: 600;
   cursor: pointer;
@@ -96,8 +96,8 @@ div.quarto-post .listing-categories .listing-category {
 
 div.quarto-post .listing-categories .listing-category:hover {
   border-color: var(--site-accent);
-  background-color: var(--site-accent);
-  color: #172a27;
+  background-color: rgba(99, 205, 187, 0.12);
+  color: var(--site-accent);
 }
 
 .quarto-listing-category-title {
@@ -123,7 +123,7 @@ div.quarto-post .listing-categories .listing-category:hover {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.04);
-  color: var(--bs-secondary-color);
+  color: var(--bs-body-color);
   font-size: 0.85rem;
   line-height: 1.2;
   cursor: pointer;
@@ -137,7 +137,8 @@ div.quarto-post .listing-categories .listing-category:hover {
 
 .quarto-listing-category.category-default .category:hover {
   border-color: var(--site-accent);
-  color: var(--bs-body-color);
+  background-color: rgba(99, 205, 187, 0.12);
+  color: var(--site-accent);
   transform: translateY(-1px);
 }
 
