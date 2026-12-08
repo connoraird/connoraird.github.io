@@ -18,30 +18,42 @@ categories:
   - testing
 ---
 
-As part of my CAKE fellowship, _Improving software sustainability and testing
-practices within the Fortran research software community_, I am exploring ways
-to make unit testing more accessible to researchers working with Fortran. The
-fellowship has two complementary strands: developing and delivering training to
-help researchers introduce unit testing into their own projects, and gathering
-feedback from the community to better understand what researchers need from a
-Fortran testing framework. I hope to use these findings to contribute
-improvements to pFUnit, helping ensure that the framework meets the needs of the
-research community.
+As part of my CAKE fellowship,
+[_Improving software sustainability and testing practices within the Fortran research software community_](https://www.cake.ac.uk/ke-fellowships/cohort2#connor-aird),
+I am exploring ways to make unit testing more accessible to researchers working
+with Fortran. The fellowship has two complementary strands: developing and
+delivering training to help researchers introduce unit testing into their own
+projects, and gathering feedback from the community to better understand what
+researchers need from a Fortran testing framework. I hope to use these findings
+to contribute improvements to
+[pFUnit](https://github.com/Goddard-Fortran-Ecosystem/pFUnit), helping ensure
+that the framework meets the needs of the research community.
+
+### Taking Fortran testing training beyond UCL
+
+---
 
 Over the past few months, I have engaged with researchers through workshops and
 conversations at conferences. This has given me the opportunity to share
 practical approaches to testing whilst learning more about the barriers
 researchers face when adopting these practices. One such workshop - my first
-outside of UCL - was delivered at the University of York as part of their coding
-club series. Ahead of this, I condensed the original two-day workshop material
-into a four-hour session. The workshop was well received, with attendees
-engaging positively with the material. It also provided some useful insights
-into how the course could be improved for future sessions.
+outside of UCL - was delivered at the University of York as part of their
+[research coding club](https://researchcodingclub.github.io/). Ahead of this, I
+condensed the original two-day workshop material into a four-hour session. The
+workshop was well received, with attendees engaging positively with the
+material. It also provided some useful insights into how the course could be
+improved for future sessions.
+
+### Learning from the Fortran community
+
+---
 
 I took this feedback forward when refining the workshop material ahead of the
-Fortran Testing Code Clinic at the Fortran 70th Birthday celebrations, organised
-by fellow CAKE fellow Joe Wallwork. The celebrations took place in Manchester on
-1 December 2026, during the week of the Computing Insight UK (CIUK) conference.
+Fortran Testing Code Clinic at the
+[Fortran 70th Birthday celebrations](https://fortran-lang.org/news/2026/09-15-Fortran-birthday/),
+organised by fellow CAKE fellow Joe Wallwork. The celebrations took place in
+Manchester on 1 December 2026, during the week of the
+[Computing Insight UK (CIUK) conference](https://www.sc.stfc.ac.uk/ciuk-2026/).
 The code clinic was well attended and generated some interesting discussions.
 However, attendees were generally less enthusiastic about implementing tests
 within their own codebases during the session. A recurring concern was that
@@ -68,11 +80,16 @@ important. This feedback will prove particularly useful as I begin contributing
 to the framework myself, helping ensure that my contributions are informed by
 the needs of its users.
 
+### Why automated testing matters
+
+---
+
 I spent the rest of the week engaging with Fortran developers at the Fortran
-70th Birthday celebrations, the CoSEC conference (a CIUK day-zero event), and
-CIUK itself. These conversations provided an opportunity to better understand
-the current Fortran landscape and hear different perspectives on software
-testing within the research community.
+70th Birthday celebrations, the
+[CoSEC conference](https://www.cosec.ac.uk/calendar/annual-conference/2026-cosec-conference/)
+(a CIUK day-zero event), and CIUK itself. These conversations provided an
+opportunity to better understand the current Fortran landscape and hear
+different perspectives on software testing within the research community.
 
 One particular conversation with a conference speaker highlighted an attitude I
 have encountered before: their Fortran code had no automated tests, and they did
@@ -87,6 +104,10 @@ adaptability of their research software. Developing better testing frameworks
 and teaching materials is only part of the challenge; we also need to help
 researchers understand why testing is worth investing time in.
 
+### Fortran testing in an AI-assisted future
+
+---
+
 Interestingly, there was also considerable discussion about the importance of
 testing as we move towards a future with increasingly AI-assisted software
 development. During a breakout discussion on the future of Fortran at CIUK, one
@@ -96,6 +117,10 @@ optimised alternatives. These optimised implementations would need to reproduce
 the behaviour of the original reference code. In this scenario, testing would
 play a vital role in verifying the correctness of AI-generated code and ensuring
 that performance improvements do not come at the expense of scientific accuracy.
+
+### What's next?
+
+---
 
 For my next steps, I will translate the feedback from the community into
 actionable development issues for pFUnit and improvements to my workshop
