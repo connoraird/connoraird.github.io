@@ -7,11 +7,24 @@ author: Connor Aird
 date: 2026-07-01
 type: Fellowship
 image: /_includes/cake-logo.png
+listing:
+  contents:
+    - ../../blog/**/index.qmd
+    - ../../talks/**/index.qmd
+    - ../../posters/**/index.qmd
+  template: ../../_includes/project-items.ejs.md
+  date-format: iso
+  page-size: 4
+  sort-ui: false
+  filter-ui: true
+  template-params:
+    project: cake-fellowship
 format:
   html:
     css:
       - ../../styling/site-wide.css
       - ../../styling/detail-pages.css
+      - ../../styling/listings.css
 categories:
   - award
   - teaching
@@ -38,3 +51,5 @@ demonstrate how these tools can be applied in practice. Feedback from these
 workshops, alongside broader community engagement, will help identify gaps in
 existing tools and guide future improvements to the Fortran ecosystem,
 strengthening the sustainability and reliability of Fortran research software.
+
+## Related work

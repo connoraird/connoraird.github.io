@@ -16,6 +16,7 @@ listing:
   page-size: 4
   sort: date desc
   type: default
+  filter-ui: true
   categories: true
   fields:
     - date
