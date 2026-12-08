@@ -39,6 +39,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../assets/favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-listing/list.min.js"></script>
+<script src="../../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -77,12 +79,66 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/tsparticles/dist/tsparticles.min.js"></script>
-<script src="particles/app.js"></script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-execute','listing-format','listing-resources','listing-website','listing-engines','listing-language','listing-title','listing-subtitle','listing-author','listing-date','listing-type','listing-image','listing-categories','listing-path','listing-outputHref','listing-date-modified','listing-description','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-institute','listing-logo','listing-recording','listing-incremental',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      page: 4,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-project","listing-execute","listing-format","listing-resources","listing-website","listing-engines","listing-language","listing-title","listing-subtitle","listing-author","listing-date","listing-type","listing-image","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-institute","listing-logo","listing-recording","listing-incremental"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles/dist/tsparticles.min.js"></script>
+<script src="../../particles/app.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styling/site-wide.css">
+<link rel="stylesheet" href="../../styling/detail-pages.css">
+<link rel="stylesheet" href="../../styling/listings.css">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -106,24 +162,28 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../cv.pdf"> 
 <span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../talks.html"> 
-<span class="menu-text">Talks</span></a>
+    <a class="nav-link" href="../../posters.html"> 
+<span class="menu-text">Posters</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../wainwrights.html"> 
-<span class="menu-text">Walking the Wainwrights</span></a>
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../posters.html"> 
-<span class="menu-text">Posters</span></a>
+    <a class="nav-link" href="../../wainwrights.html"> 
+<span class="menu-text">Walking the Wainwrights</span></a>
   </li>  
 </ul>
               <div class="quarto-navbar-tools tools-wide">
@@ -183,15 +243,99 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="project-intro">
 <p>I have been successful in securing a DRI Knowledge Exchange Fellowships in the <a href="https://www.cake.ac.uk/ke-fellowships/cohort2">second cohort of CAKE fellows</a>.</p>
-<section id="abstract" class="level3">
-<h3 class="anchored" data-anchor-id="abstract">Abstract</h3>
+<p><img src="../../_includes/cake-logo.png" alt="CAKE Knowledge Exchange Fellowship logo" class="project-logo"></p>
+</div>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
 <p>Fortran research software underpins much of the UK’s scientific computing infrastructure, yet key software engineering practices such as unit testing are not widely adopted across the community. Although tools such as pFUnit exist, awareness and uptake remain limited. Through this fellowship, I will develop and deliver workshops to introduce Fortran developers to unit testing and demonstrate how these tools can be applied in practice. Feedback from these workshops, alongside broader community engagement, will help identify gaps in existing tools and guide future improvements to the Fortran ecosystem, strengthening the sustainability and reliability of Fortran research software.</p>
+</section>
+<section id="related-work" class="level2">
+<h2 class="anchored" data-anchor-id="related-work">Related work</h2>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<!-- markdownlint-disable MD041 -->
+<div class="list quarto-listing-default">
+  
+  <div class="quarto-post image-right" data-index="0" data-categories="YXdhcmQlMkN0ZWFjaGluZyUyQ2ZvcnRyYW4lMkN0ZXN0aW5n" data-listing-date-sort="1796601600000" data-listing-file-modified-sort="1796731111329" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="781">
+    
+    <div class="thumbnail">
+      <a href="../../blog/cake-fellowship-mid-point/index.html" class="no-external">
+        <img loading="lazy" src="../../_includes/cake-logo.png" alt="The future of testing in Fortran" class="thumbnail-image">
+      </a>
+    </div>
+    
+    <div class="body">
+      <h3 class="no-anchor listing-title">
+        <a href="../../blog/cake-fellowship-mid-point/index.html" class="no-external">The future of testing in Fortran</a>
+      </h3>
+      
+      <div class="listing-subtitle">Lessons from workshops, community feedback and a birthday party</div>
+      
+    </div>
+    <div class="metadata">
+      <a href="../../blog/cake-fellowship-mid-point/index.html" class="no-external">
+        
+        <div class="listing-date">2026-12-07</div>
+        
+        
+        <div class="listing-author">Connor Aird</div>
+        
+      </a>
+      
+      <div class="metadata-value listing-type">Blog</div>
+      
+    </div>
+  </div>
+  
+  <div class="quarto-post image-right" data-index="1" data-categories="Zm9ydHJhbiUyQ3Rlc3RpbmclMkN0ZWFjaGluZw==" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1796731111364" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1580">
+    
+    <div class="thumbnail">
+      <a href="../../talks/unit-testing-in-fortran-workshop/index.html" class="no-external">
+        <img loading="lazy" src="../../assets/cake-fellowship-logo.svg" alt="Unit testing in Fortran workshop" class="thumbnail-image">
+      </a>
+    </div>
+    
+    <div class="body">
+      <h3 class="no-anchor listing-title">
+        <a href="../../talks/unit-testing-in-fortran-workshop/index.html" class="no-external">Unit testing in Fortran workshop</a>
+      </h3>
+      
+      <div class="listing-subtitle">Instructor companion slides</div>
+      
+    </div>
+    <div class="metadata">
+      <a href="../../talks/unit-testing-in-fortran-workshop/index.html" class="no-external">
+        
+        <div class="listing-date">2026-12-01</div>
+        
+        
+        <div class="listing-author">Connor Aird</div>
+        
+      </a>
+      
+      <div class="metadata-value listing-type">talk</div>
+      
+    </div>
+  </div>
+  
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

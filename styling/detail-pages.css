@@ -1,0 +1,89 @@
+.quarto-title-block.default {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.quarto-title-block .quarto-title h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.quarto-title-block .subtitle {
+  max-width: 58rem;
+  color: var(--bs-secondary-color);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+.quarto-title-meta {
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.quarto-title-meta-heading {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.quarto-title-meta-contents p {
+  margin-bottom: 0.35rem;
+}
+
+.project-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: 2rem;
+}
+
+.project-intro > p:first-child {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.project-intro .project-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#quarto-document-content > h2 {
+  margin-top: 2rem;
+  color: var(--bs-secondary-color);
+  font-size: 1.5rem;
+}
+
+.poster-showcase {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.poster-showcase .poster-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 841 / 1189;
+  border: 0;
+  background-color: #fff;
+}
+
+.poster-showcase > p:last-child {
+  margin: 0.75rem 0 0;
+}
+
+@media (max-width: 575.98px) {
+  .project-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .project-intro .project-logo {
+    width: min(100%, 14rem);
+    justify-self: center;
+  }
+}

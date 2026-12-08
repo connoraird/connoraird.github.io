@@ -9,12 +9,24 @@ author:
   - "[Saransh Chopra](https://github.com/Saransh-cpp)"
   - "[Nicolas Tessore](https://github.com/ntessore)"
 date: 2026-09-09
-type: Fellowship
+type: Poster
 image: /_includes/python-logo.png
-format: html
+format:
+  html:
+    css:
+      - ../../styling/site-wide.css
+      - ../../styling/detail-pages.css
 categories:
   - python
   - conference-poster
 ---
 
-{{< pdf index.svg width=700rem >}}
+::: {.poster-showcase}
+
+<object data="index.svg" type="image/svg+xml" class="poster-image" aria-label="Conference poster on porting GLASS to the Python Array API">
+<p>Your browser cannot display the poster. <a href="index.svg">Open the poster directly</a>.</p>
+</object>
+
+[Open the full-size poster](index.svg){.btn target=\_blank rel=noopener}
+
+:::
