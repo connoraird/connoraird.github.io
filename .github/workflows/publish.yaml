@@ -46,7 +46,7 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.8.26
+          version: 1.11.9
           tinytex: true
 
       - name: Render ${{ github.ref_name }} branch
