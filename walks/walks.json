@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "date": "2022-01-16",
+    "name": "Great Mell Fell",
+    "notes": "Drove from York for the day, Great, clear view from the top. Sandwiches on a fallen tree and hot chocolate. First Wainwright down, onto the second.",
+    "peaks": [
+      {
+        "name": "Great Mell Fell",
+        "photos": [
+          {
+            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-over-matterdale.jpg",
+            "alt": "View over Matterdale from the route up to Great Mell Fell.",
+            "caption": "The view over Matterdale."
+          },
+          {
+            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-to-blencathra.jpg",
+            "alt": "View to Blencathra from the top of Great Mell Fell.",
+            "caption": "The view to Blencathra."
+          }
+        ]
+      }
+    ]
+  }
+]
