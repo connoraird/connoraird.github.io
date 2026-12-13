@@ -1,5 +1,28 @@
 const WALK_PAGE_SIZE = 6;
 
+function getUniquePhotos(photos) {
+  const seenSources = new Set();
+  return photos.filter((photo) => {
+    if (seenSources.has(photo.src)) return false;
+    seenSources.add(photo.src);
+    return true;
+  });
+}
+
+function getPhotosForWalk(walk) {
+  return getUniquePhotos([
+    ...(walk.photos ?? []),
+    ...walk.peaks.flatMap((peak) => peak.photos ?? []),
+  ]);
+}
+
+function getPhotosForPeak(walk, peak) {
+  return getUniquePhotos([
+    ...(walk.photos ?? []).filter((photo) => photo.peaks?.includes(peak.name)),
+    ...(peak.photos ?? []),
+  ]);
+}
+
 function normalizeWalkData(walksData, peaks) {
   const peakNames = new Set(peaks.map(({ name }) => name));
   let walks;
@@ -44,6 +67,35 @@ function normalizeWalkData(walksData, peaks) {
         walkPeakNames.add(peakDetails.name);
         return peakDetails;
       });
+
+      if (walk.photos !== undefined && !Array.isArray(walk.photos)) {
+        throw new Error(`Photos in walk ${walkIndex + 1} must be an array.`);
+      }
+      for (const [photoIndex, photo] of (walk.photos ?? []).entries()) {
+        if (photo.peaks === undefined) continue;
+        if (
+          !Array.isArray(photo.peaks) ||
+          !photo.peaks.every((name) => typeof name === "string")
+        ) {
+          throw new Error(
+            `Peak tags on photo ${photoIndex + 1} in walk ${walkIndex + 1} must be an array of names.`,
+          );
+        }
+        const taggedPeaks = new Set();
+        for (const peakName of photo.peaks) {
+          if (!walkPeakNames.has(peakName)) {
+            throw new Error(
+              `Photo ${photoIndex + 1} in walk ${walkIndex + 1} references a peak not included in the walk: ${peakName}.`,
+            );
+          }
+          if (taggedPeaks.has(peakName)) {
+            throw new Error(
+              `Photo ${photoIndex + 1} in walk ${walkIndex + 1} tags ${peakName} more than once.`,
+            );
+          }
+          taggedPeaks.add(peakName);
+        }
+      }
 
       return { ...walk, peaks: walkPeaks };
     });
@@ -122,6 +174,8 @@ function paginateWalks(walks, requestedPage = 1) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     WALK_PAGE_SIZE,
+    getPhotosForPeak,
+    getPhotosForWalk,
     normalizeWalkData,
     paginateWalks,
     sortWalkEntriesNewestFirst,

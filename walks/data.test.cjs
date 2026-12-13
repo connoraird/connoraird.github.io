@@ -1,6 +1,8 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const {
+  getPhotosForPeak,
+  getPhotosForWalk,
   normalizeWalkData,
   paginateWalks,
   sortWalkEntriesNewestFirst,
@@ -35,6 +37,66 @@ test("associates per-peak photos with the correct peak on a shared walk", () => 
   assert.deepEqual(walksByPeak.get("Great Gable"), []);
 });
 
+test("shares walk photos with tagged peaks without repeating them in the walk", () => {
+  const sharedPhoto = {
+    src: "walks/photos/ridge.jpg",
+    alt: "The ridge",
+    peaks: ["Catbells", "Maiden Moor"],
+  };
+  const catbellsPhoto = {
+    src: "walks/photos/catbells.jpg",
+    alt: "View from Catbells",
+  };
+  const walk = {
+    peaks: [
+      { name: "Catbells", photos: [catbellsPhoto] },
+      { name: "Maiden Moor", photos: [{ ...sharedPhoto }] },
+    ],
+    photos: [sharedPhoto],
+  };
+
+  assert.deepEqual(getPhotosForPeak(walk, walk.peaks[0]), [
+    sharedPhoto,
+    catbellsPhoto,
+  ]);
+  assert.deepEqual(getPhotosForPeak(walk, walk.peaks[1]), [sharedPhoto]);
+  assert.deepEqual(getPhotosForWalk(walk), [sharedPhoto, catbellsPhoto]);
+});
+
+test("rejects photo peak tags that are not unique peaks on the walk", () => {
+  assert.throws(
+    () =>
+      normalizeWalkData(
+        [
+          {
+            peaks: ["Catbells"],
+            photos: [{ src: "walks/photos/photo.jpg", peaks: ["Great Gable"] }],
+          },
+        ],
+        peaks,
+      ),
+    /peak not included in the walk: Great Gable/,
+  );
+  assert.throws(
+    () =>
+      normalizeWalkData(
+        [
+          {
+            peaks: ["Catbells"],
+            photos: [
+              {
+                src: "walks/photos/photo.jpg",
+                peaks: ["Catbells", "Catbells"],
+              },
+            ],
+          },
+        ],
+        peaks,
+      ),
+    /tags Catbells more than once/,
+  );
+});
+
 test("keeps supporting earlier string-based walks and peak-keyed data", () => {
   const sharedPhoto = { src: "walks/photos/route.jpg", alt: "The route" };
   const stringWalk = {
@@ -47,6 +109,10 @@ test("keeps supporting earlier string-based walks and peak-keyed data", () => {
     { walk: normalizedStringWalk.walks[0], peak: { name: "Catbells" } },
   ]);
   assert.deepEqual(normalizedStringWalk.walks[0].photos, [sharedPhoto]);
+  assert.deepEqual(
+    getPhotosForPeak(normalizedStringWalk.walks[0], { name: "Catbells" }),
+    [],
+  );
 
   const legacyWalk = { date: "2026-06-14", notes: "Older entry." };
   const normalizedLegacyWalk = normalizeWalkData(
