@@ -523,6 +523,11 @@
   font-size: 1rem;
 }
 
+.wainwright-walk-popup-peaks {
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+}
+
 .wainwright-popup-photos {
   display: grid;
   grid-template-columns: 1fr;

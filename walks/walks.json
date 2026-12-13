@@ -3,44 +3,65 @@
     "date": "2022-01-16",
     "name": "Great Mell Fell",
     "notes": "Drove from York for the day, Great, clear view from the top. Sandwiches on a fallen tree and hot chocolate. First Wainwright down, onto the second.",
-    "peaks": [
+    "photos": [
       {
-        "name": "Great Mell Fell",
-        "photos": [
-          {
-            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-over-matterdale.jpg",
-            "alt": "View over Matterdale from the route up to Great Mell Fell.",
-            "caption": "The view over Matterdale."
-          },
-          {
-            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-to-blencathra.jpg",
-            "alt": "View to Blencathra from the top of Great Mell Fell.",
-            "caption": "The view to Blencathra."
-          }
-        ]
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-over-matterdale.jpg",
+        "alt": "View over Matterdale from the route up to Great Mell Fell.",
+        "caption": "The view over Matterdale.",
+        "peaks": ["Great Mell Fell"]
+      },
+      {
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/001/view-to-blencathra.jpg",
+        "alt": "View to Blencathra from the top of Great Mell Fell.",
+        "caption": "The view to Blencathra.",
+        "peaks": ["Great Mell Fell"]
       }
-    ]
+    ],
+    "peaks": [{ "name": "Great Mell Fell" }]
   },
   {
     "date": "2022-01-16",
     "name": "Little Mell Fell",
     "notes": "Climbed shortly after descending from Great Mell Fell. Excellent views from the top. One more cup of hot chocolate and back down for the drive home.",
-    "peaks": [
+    "photos": [
       {
-        "name": "Little Mell Fell",
-        "photos": [
-          {
-            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/sunset-over-gowbarrow-fell.jpg",
-            "alt": "Early sunset over Gowbarrow Fell viewed from Little Mell Fell.",
-            "caption": "Sunset over Gowbarrow Fell."
-          },
-          {
-            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/view-over-ullswater.jpg",
-            "alt": "View over Ullswater from the top of Little Mell Fell.",
-            "caption": "View over Ullswater."
-          }
-        ]
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/sunset-over-gowbarrow-fell.jpg",
+        "alt": "Early sunset over Gowbarrow Fell viewed from Little Mell Fell.",
+        "caption": "Sunset over Gowbarrow Fell.",
+        "peaks": ["Little Mell Fell"]
+      },
+      {
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/view-over-ullswater.jpg",
+        "alt": "View over Ullswater from the top of Little Mell Fell.",
+        "caption": "View over Ullswater.",
+        "peaks": ["Little Mell Fell"]
       }
+    ],
+    "peaks": [{ "name": "Little Mell Fell" }]
+  },
+  {
+    "date": "2022-02-26",
+    "name": "High Hartsop Dodd, Little Hart Crag, Red Screes and Middle Dodd.",
+    "notes": "Climbed with my Dad. Snowy on the top; had a snowball fight. Then a very windy lunch and a drink with Rachel's parents in the pub at the bottom.",
+    "photos": [
+      {
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/003/view-of-brothers-water.jpg",
+        "alt": "View over Middle Dodd and High Hartsop Dodd to Brothers Water from the summit of Red Screes.",
+        "caption": "Brothers Water from Red Screes.",
+        "peaks": ["High Hartsop Dodd", "Red Screes", "Middle Dodd"]
+      },
+      {
+        "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/003/view-of-little-hart-crag.jpg",
+        "alt": "View of Little Hart Crag and High Hartsop Dodd from the summit of Red Screes.",
+        "caption": "View of Little Hart Crag",
+        "peaks": ["Little Hart Crag", "High Hartsop Dodd", "Red Screes"]
+      }
+    ],
+    "peaks": [
+      { "name": "High Hartsop Dodd" },
+      { "name": "Little Hart Crag" },
+      { "name": "Red Screes" },
+      { "name": "Middle Dodd" }
     ]
   }
 ]

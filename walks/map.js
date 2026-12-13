@@ -269,23 +269,19 @@ function createWalkPopup(walk, walkLabel) {
     popup.append(notes);
   }
 
+  const peakList = document.createElement("p");
+  peakList.className = "wainwright-walk-popup-peaks";
+  peakList.textContent = walk.peaks.map((peak) => peak.name).join(", ");
+  popup.append(peakList);
+
   for (const peak of walk.peaks) {
-    const peakDetails = document.createElement("div");
-    peakDetails.className = "wainwright-walk-entry";
-    const peakHeading = document.createElement("h3");
-    peakHeading.textContent = peak.name;
-    peakDetails.append(peakHeading);
-    if (peak.notes) {
-      const notes = document.createElement("p");
-      notes.textContent = peak.notes;
-      peakDetails.append(notes);
-    }
-    appendWalkPhotos(peakDetails, [
-      ...(walk.photos ?? []),
-      ...(peak.photos ?? []),
-    ]);
-    popup.append(peakDetails);
+    if (!peak.notes) continue;
+    const notes = document.createElement("p");
+    notes.textContent = `${peak.name}: ${peak.notes}`;
+    popup.append(notes);
   }
+
+  appendWalkPhotos(popup, getPhotosForWalk(walk));
 
   return popup;
 }
@@ -405,18 +401,19 @@ function renderWalkTimeline(container, walks, onSelectWalk, onSelectPeak) {
           card.append(notes);
         }
 
-        const thumbnails = [
-          ...(walk.photos ?? []).map((photo) => ({
+        const thumbnails = getPhotosForWalk(walk)
+          .slice(0, 4)
+          .map((photo) => ({
             photo,
-            peakName: walkLabel,
-          })),
-          ...walk.peaks.flatMap((peak) =>
-            (peak.photos ?? []).map((photo) => ({
-              photo,
-              peakName: peak.name,
-            })),
-          ),
-        ].slice(0, 4);
+            peakName:
+              photo.peaks?.join(", ") ||
+              walk.peaks.find((peak) =>
+                (peak.photos ?? []).some(
+                  (peakPhoto) => peakPhoto.src === photo.src,
+                ),
+              )?.name ||
+              walkLabel,
+          }));
         if (thumbnails.length > 0) {
           const thumbnailList = document.createElement("span");
           thumbnailList.className = "wainwright-walk-thumbnails";
@@ -654,7 +651,7 @@ async function loadWainwrightMap() {
         walkDetails.append(notes);
       }
 
-      const photos = [...(walk.photos ?? []), ...(walkPeak.photos ?? [])];
+      const photos = getPhotosForPeak(walk, walkPeak);
       appendWalkPhotos(walkDetails, photos);
       if (!walk.date && !walk.notes && !walkPeak.notes && photos.length === 0) {
         const emptyState = document.createElement("p");
@@ -742,9 +739,7 @@ async function loadWainwrightMap() {
 
   function scrollMapIntoView() {
     mapElement.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      behavior: "auto",
       block: "center",
     });
   }
@@ -758,11 +753,14 @@ async function loadWainwrightMap() {
     scrollMapIntoView();
 
     if (walk.peaks.length === 1) {
-      map.setView(walkCenter, Math.max(map.getZoom(), 13));
+      map.setView(walkCenter, Math.max(map.getZoom(), 13), {
+        animate: false,
+      });
     } else {
       map.fitBounds(walkBounds.pad(0.25), {
         maxZoom: 13,
         padding: [32, 32],
+        animate: false,
       });
     }
 
@@ -775,6 +773,7 @@ async function loadWainwrightMap() {
       .setContent(createWalkPopup(walk, walkLabel));
     addPopupSizeToggle(walkPopup.getContent(), walkPopup, map);
     walkPopup.openOn(map);
+    keepPopupWithinMap(map, walkPopup);
   }
 
   function showPeakOnMap(peakName) {
@@ -784,8 +783,11 @@ async function loadWainwrightMap() {
     }
 
     scrollMapIntoView();
-    map.setView(marker.getLatLng(), Math.max(map.getZoom(), 13));
+    map.setView(marker.getLatLng(), Math.max(map.getZoom(), 13), {
+      animate: false,
+    });
     marker.openPopup();
+    keepPopupWithinMap(map, marker.getPopup());
     searchInput.value = peakName;
     searchStatus.textContent = `Showing ${peakName}.`;
   }
