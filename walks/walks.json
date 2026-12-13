@@ -20,5 +20,27 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2022-01-16",
+    "name": "Little Mell Fell",
+    "notes": "Climbed shortly after descending from Great Mell Fell. Excellent views from the top. One more cup of hot chocolate and back down for the drive home.",
+    "peaks": [
+      {
+        "name": "Little Mell Fell",
+        "photos": [
+          {
+            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/sunset-over-gowbarrow-fell.jpg",
+            "alt": "Early sunset over Gowbarrow Fell viewed from Little Mell Fell.",
+            "caption": "Sunset over Gowbarrow Fell."
+          },
+          {
+            "src": "https://raw.githubusercontent.com/connoraird/wainwrights/main/walks/002/view-over-ullswater.jpg",
+            "alt": "View over Ullswater from the top of Little Mell Fell.",
+            "caption": "View over Ullswater."
+          }
+        ]
+      }
+    ]
   }
 ]
