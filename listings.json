@@ -1,8 +1,32 @@
 [
   {
+    "listing": "/projects/cake-fellowship/index.html",
+    "items": [
+      "/talks/2026-06-16-fortran-carpentries/index.html",
+      "/posters/rsecon-2026/index.html",
+      "/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html",
+      "/blog/testing-teaching-and-talking-fortran/index.html",
+      "/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html",
+      "/talks/2026-01-31-unit-testing-in-fortran/index.html",
+      "/talks/unit-testing-in-fortran-workshop/index.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/blog/testing-teaching-and-talking-fortran/index.html"
+    ]
+  },
+  {
     "listing": "/projects.html",
     "items": [
       "/projects/cake-fellowship/index.html"
+    ]
+  },
+  {
+    "listing": "/posters.html",
+    "items": [
+      "/posters/rsecon-2026/index.html"
     ]
   },
   {
@@ -18,18 +42,6 @@
     ]
   },
   {
-    "listing": "/posters.html",
-    "items": [
-      "/posters/rsecon-2026/index.html"
-    ]
-  },
-  {
-    "listing": "/blog.html",
-    "items": [
-      "/blog/testing-teaching-and-talking-fortran/index.html"
-    ]
-  },
-  {
     "listing": "/talks.html",
     "items": [
       "/talks/unit-testing-in-fortran-workshop/index.html",
@@ -37,18 +49,6 @@
       "/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html",
       "/talks/2026-01-31-unit-testing-in-fortran/index.html",
       "/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html"
-    ]
-  },
-  {
-    "listing": "/projects/cake-fellowship/index.html",
-    "items": [
-      "/talks/2026-06-16-fortran-carpentries/index.html",
-      "/posters/rsecon-2026/index.html",
-      "/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html",
-      "/blog/testing-teaching-and-talking-fortran/index.html",
-      "/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html",
-      "/talks/2026-01-31-unit-testing-in-fortran/index.html",
-      "/talks/unit-testing-in-fortran-workshop/index.html"
     ]
   }
 ]

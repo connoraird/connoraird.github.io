@@ -1,4 +1,114 @@
 const WALK_PROGRESS_ANIMATION_DURATION_MS = 5000;
+const DEFAULT_POPUP_MAX_WIDTH = 380;
+const POPUP_MAP_EDGE_INSET = 16;
+const POPUP_HORIZONTAL_CHROME = 32;
+const POPUP_VERTICAL_CHROME = 48;
+const LEAFLET_POPUP_WIDTH_ADJUSTMENT = 1;
+
+function keepPopupWithinMap(map, popup) {
+  const popupElement = popup.getElement();
+  if (!popupElement) return;
+
+  const mapBounds = map.getContainer().getBoundingClientRect();
+  const popupBounds = popupElement.getBoundingClientRect();
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (popupBounds.left < mapBounds.left + POPUP_MAP_EDGE_INSET) {
+    offsetX = popupBounds.left - mapBounds.left - POPUP_MAP_EDGE_INSET;
+  } else if (popupBounds.right > mapBounds.right - POPUP_MAP_EDGE_INSET) {
+    offsetX = popupBounds.right - mapBounds.right + POPUP_MAP_EDGE_INSET;
+  }
+  if (popupBounds.top < mapBounds.top + POPUP_MAP_EDGE_INSET) {
+    offsetY = popupBounds.top - mapBounds.top - POPUP_MAP_EDGE_INSET;
+  } else if (popupBounds.bottom > mapBounds.bottom - POPUP_MAP_EDGE_INSET) {
+    offsetY = popupBounds.bottom - mapBounds.bottom + POPUP_MAP_EDGE_INSET;
+  }
+
+  if (offsetX !== 0 || offsetY !== 0) {
+    map.panBy([offsetX, offsetY], { animate: false });
+  }
+}
+
+function addPopupSizeToggle(popupContent, leafletPopup, map) {
+  let collapsedPopupWidth;
+  const collapsedPopupMaxWidth = leafletPopup.options.maxWidth;
+  const collapsedPopupMaxHeight = leafletPopup.options.maxHeight;
+  const toggleButton = document.createElement("button");
+  toggleButton.className =
+    "btn btn-outline-secondary btn-sm wainwright-popup-size-toggle";
+  toggleButton.type = "button";
+  toggleButton.setAttribute("aria-label", "Enlarge popup");
+  toggleButton.setAttribute("aria-pressed", "false");
+  const toggleIcon = document.createElement("i");
+  toggleIcon.className = "bi bi-arrows-angle-expand";
+  toggleIcon.setAttribute("aria-hidden", "true");
+  toggleButton.append(toggleIcon);
+  popupContent.addEventListener(
+    "load",
+    (event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      leafletPopup.update();
+      keepPopupWithinMap(map, leafletPopup);
+    },
+    true,
+  );
+  toggleButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const expanded = toggleButton.getAttribute("aria-pressed") !== "true";
+    toggleButton.setAttribute("aria-pressed", `${expanded}`);
+    toggleIcon.className = expanded
+      ? "bi bi-arrows-angle-contract"
+      : "bi bi-arrows-angle-expand";
+    toggleButton.setAttribute(
+      "aria-label",
+      expanded ? "Restore popup size" : "Enlarge popup",
+    );
+    const popupElement = popupContent.closest(".leaflet-popup");
+    if (expanded && collapsedPopupWidth === undefined) {
+      collapsedPopupWidth =
+        popupContent.parentElement.getBoundingClientRect().width -
+        LEAFLET_POPUP_WIDTH_ADJUSTMENT;
+    }
+    const mapSize = map.getSize();
+    const expandedWidth = Math.max(
+      100,
+      mapSize.x - POPUP_MAP_EDGE_INSET * 2 - POPUP_HORIZONTAL_CHROME,
+    );
+    const expandedHeight = Math.max(
+      100,
+      mapSize.y - POPUP_MAP_EDGE_INSET * 2 - POPUP_VERTICAL_CHROME,
+    );
+    popupElement?.classList.toggle("is-expanded", expanded);
+    if (expanded) {
+      popupElement?.style.setProperty(
+        "--expanded-popup-width",
+        `${expandedWidth}px`,
+      );
+      popupElement?.style.setProperty(
+        "--expanded-popup-height",
+        `${expandedHeight}px`,
+      );
+    } else {
+      popupElement?.style.removeProperty("--expanded-popup-width");
+      popupElement?.style.removeProperty("--expanded-popup-height");
+    }
+    leafletPopup.options.maxWidth = expanded
+      ? expandedWidth
+      : (collapsedPopupWidth ?? collapsedPopupMaxWidth);
+    leafletPopup.options.maxHeight = expanded
+      ? expandedHeight
+      : collapsedPopupMaxHeight;
+    leafletPopup.update();
+    keepPopupWithinMap(map, leafletPopup);
+  });
+
+  const heading = popupContent.querySelector("h2");
+  const popupHeader = document.createElement("div");
+  popupHeader.className = "wainwright-popup-header";
+  heading.before(popupHeader);
+  popupHeader.append(heading, toggleButton);
+}
 
 function createWainwrightControls(container, totalPeaks) {
   const progressPanel = document.createElement("div");
@@ -119,6 +229,10 @@ function createWainwrightControls(container, totalPeaks) {
 }
 
 function appendWalkPhotos(container, photos) {
+  if (photos.length === 0) return;
+
+  const photoList = document.createElement("div");
+  photoList.className = "wainwright-popup-photos";
   for (const photo of photos) {
     const figure = document.createElement("figure");
     const image = document.createElement("img");
@@ -131,8 +245,9 @@ function appendWalkPhotos(container, photos) {
       caption.textContent = photo.caption;
       figure.append(caption);
     }
-    container.append(figure);
+    photoList.append(figure);
   }
+  container.append(photoList);
 }
 
 function createWalkPopup(walk, walkLabel) {
@@ -455,6 +570,18 @@ async function loadWainwrightMap() {
         : `${peaks.length - walkedCount} peaks to go.`;
 
   const map = L.map(mapElement);
+  const collapsedPopupMaxWidth = Math.max(
+    100,
+    Math.min(
+      DEFAULT_POPUP_MAX_WIDTH,
+      map.getSize().x - POPUP_MAP_EDGE_INSET * 2 - POPUP_HORIZONTAL_CHROME,
+    ),
+  );
+  const collapsedPopupMaxHeight = Math.max(
+    100,
+    map.getSize().y - POPUP_MAP_EDGE_INSET * 2 - POPUP_VERTICAL_CHROME,
+  );
+  map.on("popupopen", ({ popup }) => keepPopupWithinMap(map, popup));
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
@@ -528,20 +655,7 @@ async function loadWainwrightMap() {
       }
 
       const photos = [...(walk.photos ?? []), ...(walkPeak.photos ?? [])];
-      for (const photo of photos) {
-        const figure = document.createElement("figure");
-        const image = document.createElement("img");
-        image.src = photo.src;
-        image.alt = photo.alt;
-        image.loading = "lazy";
-        figure.append(image);
-        if (photo.caption) {
-          const caption = document.createElement("figcaption");
-          caption.textContent = photo.caption;
-          figure.append(caption);
-        }
-        walkDetails.append(figure);
-      }
+      appendWalkPhotos(walkDetails, photos);
       if (!walk.date && !walk.notes && !walkPeak.notes && photos.length === 0) {
         const emptyState = document.createElement("p");
         emptyState.textContent =
@@ -611,7 +725,12 @@ async function loadWainwrightMap() {
       popup.append(emptyState);
     }
 
-    marker.bindPopup(popup);
+    marker.bindPopup(popup, {
+      maxWidth: collapsedPopupMaxWidth,
+      maxHeight: collapsedPopupMaxHeight,
+      autoPan: false,
+    });
+    addPopupSizeToggle(popup, marker.getPopup(), map);
     markers.addLayer(marker);
     peakMarkers.set(peak.name, marker);
   }
@@ -647,10 +766,15 @@ async function loadWainwrightMap() {
       });
     }
 
-    L.popup({ maxWidth: 380 })
+    const walkPopup = L.popup({
+      maxWidth: collapsedPopupMaxWidth,
+      maxHeight: collapsedPopupMaxHeight,
+      autoPan: false,
+    })
       .setLatLng(walkCenter)
-      .setContent(createWalkPopup(walk, walkLabel))
-      .openOn(map);
+      .setContent(createWalkPopup(walk, walkLabel));
+    addPopupSizeToggle(walkPopup.getContent(), walkPopup, map);
+    walkPopup.openOn(map);
   }
 
   function showPeakOnMap(peakName) {

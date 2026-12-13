@@ -1,63 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://connoraird.github.io/projects.html</loc>
-    <lastmod>2026-12-12T22:24:08.121Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/blog/testing-teaching-and-talking-fortran/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.107Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.107Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/posters/rsecon-2026/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.121Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2026-01-31-unit-testing-in-fortran/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.124Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2026-06-16-fortran-carpentries/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.143Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.143Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.123Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/talks/unit-testing-in-fortran-workshop/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.143Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/posters.html</loc>
-    <lastmod>2026-12-12T22:24:08.107Z</lastmod>
-  </url>
-  <url>
-    <loc>https://connoraird.github.io/wainwrights.html</loc>
-    <lastmod>2026-12-12T22:24:08.143Z</lastmod>
+    <loc>https://connoraird.github.io/projects/cake-fellowship/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.650Z</lastmod>
   </url>
   <url>
     <loc>https://connoraird.github.io/blog.html</loc>
-    <lastmod>2026-12-12T22:24:08.106Z</lastmod>
+    <lastmod>2026-12-13T18:28:32.629Z</lastmod>
   </url>
   <url>
-    <loc>https://connoraird.github.io/talks.html</loc>
-    <lastmod>2026-12-12T22:24:08.122Z</lastmod>
+    <loc>https://connoraird.github.io/talks/unit-testing-in-fortran-workshop/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.677Z</lastmod>
   </url>
   <url>
-    <loc>https://connoraird.github.io/projects/cake-fellowship/index.html</loc>
-    <lastmod>2026-12-12T22:24:08.122Z</lastmod>
+    <loc>https://connoraird.github.io/talks/2026-01-31-unit-testing-in-fortran/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.653Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/projects.html</loc>
+    <lastmod>2026-12-13T18:28:32.649Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/posters.html</loc>
+    <lastmod>2026-12-13T18:28:32.630Z</lastmod>
   </url>
   <url>
     <loc>https://connoraird.github.io/dissertation.html</loc>
-    <lastmod>2026-12-12T22:24:08.107Z</lastmod>
+    <lastmod>2026-12-13T18:28:32.630Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/posters/rsecon-2026/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.648Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/wainwrights.html</loc>
+    <lastmod>2026-12-13T18:28:32.677Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.630Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2025-09-11-rsecon-unit-testing-in-fortran/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.651Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2026-06-16-fortran-carpentries/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.677Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks/2026-04-21-pytest-benchmark-was-it-worth-it/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.677Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/blog/testing-teaching-and-talking-fortran/index.html</loc>
+    <lastmod>2026-12-13T18:28:32.630Z</lastmod>
+  </url>
+  <url>
+    <loc>https://connoraird.github.io/talks.html</loc>
+    <lastmod>2026-12-13T18:28:32.650Z</lastmod>
   </url>
 </urlset>
